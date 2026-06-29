@@ -1,0 +1,23 @@
+import type { ButtonHTMLAttributes } from "react";
+import { cn } from "@/lib/utils";
+
+type ButtonVariant = "primary" | "ghost" | "danger";
+
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: ButtonVariant;
+  loading?: boolean;
+}
+
+export function Button({ className, variant = "primary", loading = false, disabled, children, ...props }: ButtonProps) {
+  const styles: Record<ButtonVariant, string> = {
+    primary: "btn-primary",
+    ghost: "btn-ghost",
+    danger: "rounded-[14px] border border-danger/30 bg-danger/10 px-4 py-3 font-bold text-danger transition hover:bg-danger/20 disabled:cursor-not-allowed disabled:opacity-50"
+  };
+
+  return (
+    <button className={cn(styles[variant], className)} disabled={disabled || loading} aria-busy={loading} {...props}>
+      {loading ? "Please wait..." : children}
+    </button>
+  );
+}
